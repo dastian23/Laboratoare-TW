@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../CSS/register_style.css">
+  <title>Înregistrare</title>
+</head>
+
+<body>
+<main class="page">
+  <section class="card">
+    <h1>Înregistrare DevHub</h1>
+    <p class="subtitle">Creează-ți profilul de developer.</p>
+
+    <form id="registerForm" class="register-form" action="#" method="post" enctype="multipart/form-data">
+
+      <!-- Name and Username -->
+      <div class="row two-col">
+        <div>
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g.: Ioana Popescu" required>
+        </div>
+        <div>
+          <label for="username">Nume utilizator (Username)</label>
+          <input type="text" id="username" name="username" placeholder="ex: ioanaTW" required>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="e.g.: ioana@tw.ro" required>
+      </div>
+
+      <!-- Password and Confirm Password -->
+      <div class="row two-col">
+        <div>
+          <label for="password">Introduceți parola</label>
+          <input type="password" id="password" name="password" required
+                 placeholder="Min. 8 caractere, A-Z, 0-9"
+                 pattern="(?=.*\d)(?=.*[A-Z]).{8,}" 
+                 title="Parola trebuie să conțină minim 8 caractere, cel puțin o literă mare și o cifră.">
+        </div>
+
+        <div>
+          <label for="confirm_password">Confirmă parola</label>
+          <input type="password" id="confirm_password" name="confirm_password" placeholder="Repetă parola" required>
+        </div>
+      </div>
+
+      <!-- Role and experience -->
+      <div class="row two-col">
+        <div>
+          <label for="role">Rol / Arie de interes IT</label>
+          <select id="role" name="role" required>
+            <option value="" disabled selected>Alege specializarea...</option>
+            <option value="frontend">Frontend Developer</option>
+            <option value="backend">Backend Developer</option>
+            <option value="fullstack">Full-Stack Developer</option>
+            <option value="devops">DevOps / Cloud Engineer</option>
+            <option value="qa">QA Automation / Tester</option>
+            <option value="cybersec">Cybersecurity</option>
+            <option value="student">Student / Pasionat IT</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="experience">Nivel de experiență</label>
+          <select id="experience" name="experience" required>
+            <option value="" disabled selected>Selectează nivelul...</option>
+            <option value="student">Student / Internship</option>
+            <option value="junior">Junior (0 - 2 ani)</option>
+            <option value="mid">Mid-Level (2 - 5 ani)</option>
+            <option value="senior">Senior (5+ ani)</option>
+          </select>
+        </div>
+      </div>
+
+      <!--  GitHub and OS -->
+      <div class="row two-col">
+        <div>
+          <label for="github">Profil GitHub / Portofoliu</label>
+          <input type="url" id="github" name="github" placeholder="https://github.com/ioanaTW">
+        </div>
+
+        <div>
+          <label>Sistem de operare preferat</label>
+          <div class="inline-options">
+            <label><input type="radio" name="os" value="windows" checked> Windows</label>
+            <label><input type="radio" name="os" value="linux"> Linux</label>
+            <label><input type="radio" name="os" value="macos"> macOS</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="row">
+        <label>Tehnologii și limbaje folosite</label>
+        <div class="inline-options">
+          <label><input type="checkbox" name="tech[]" value="html_css"> HTML / CSS</label>
+          <label><input type="checkbox" name="tech[]" value="js"> JavaScript</label>
+          <label><input type="checkbox" name="tech[]" value="python"> Python</label>
+          <label><input type="checkbox" name="tech[]" value="java"> Java</label>
+          <label><input type="checkbox" name="tech[]" value="cpp"> C / C++</label>
+          <label><input type="checkbox" name="tech[]" value="sql"> SQL / Baze de date</label>
+        </div>
+      </div>
+
+      <!-- Upload CV -->
+      <div class="row">
+        <label for="cv">Încarcă CV-ul sau Poza de profil (opțional)</label>
+        <input type="file" id="cv" name="cv" accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+
+      <!-- Bio -->
+      <div class="row">
+        <label for="bio">Despre tine / Proiecte la care lucrezi</label>
+        <textarea id="bio" name="bio" rows="3" placeholder="Spune-ne pe scurt ce tehnologii te pasionează sau la ce proiecte lucrezi..."></textarea>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div class="row">
+        <label class="checkbox-label">
+          <input type="checkbox" name="terms" required>
+          I agree to the Platform Terms and Conditions and the GDPR Policy.
+        </label>
+      </div>
+
+      <p id="errorMessage" style="color: #d93025; font-weight: bold; display: none; margin: 8px 0;"></p>
+
+      <!-- Actions Btn -->
+      <div class="actions">
+        <button type="submit" class="btn primary">Creează Cont</button>
+        <button type="reset" class="btn ghost">Resetează</button>
+      </div>
+
+      <p class="login-link">
+        Ai deja cont? <a href="login.html">Mergi la login</a>
+      </p>
+
+    </form>
+  </section>
+</main>
+
+<!-- JavaScript -->
+<script>
+  const form = document.getElementById('registerForm');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirm_password');
+  const errorMessage = document.getElementById('errorMessage');
+
+  form.addEventListener('submit', function(event) {
+    errorMessage.style.display = 'none';
+    errorMessage.textContent = '';
+
+    // 1. Verificare '@' în email
+    if (!email.value.includes('@')) {
+      event.preventDefault();
+      errorMessage.textContent = 'Eroare: Adresa de email trebuie să conțină simbolul @!';
+      errorMessage.style.display = 'block';
+      return;
+    }
+
+    // 2. Verificare reguli parolă (minim 8 caractere, o literă mare, o cifră)
+    const regexParola = /^(?=.*\d)(?=.*[A-Z]).{8,}$/;
+    if (!regexParola.test(password.value)) {
+      event.preventDefault();
+      errorMessage.textContent = 'Eroare: Parola trebuie să conțină minim 8 caractere, o literă mare și o cifră!';
+      errorMessage.style.display = 'block';
+      return;
+    }
+
+    // 3. Verificare dacă parolele coincid
+    if (password.value !== confirmPassword.value) {
+      event.preventDefault();
+      errorMessage.textContent = 'Eroare: Parolele introduse nu coincid!';
+      errorMessage.style.display = 'block';
+      return;
+    }
+  });
+</script>
+</body>
+</html>
