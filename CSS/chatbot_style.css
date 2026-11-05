@@ -30,11 +30,17 @@ header h1 {
 }
 
 header nav a {
-  color: #4f46e5;
+  color: #78350f;
   text-decoration: none;
   font-weight: bold;
   margin: 0 10px;
 }
+
+header nav a:hover {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
 
 main {
   flex: 1;
