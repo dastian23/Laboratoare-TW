@@ -8,6 +8,7 @@ urlpatterns = [
     path("galerie/", views.galerie, name="galerie"),
     path("universities/", views.universities, name="universities"),
     path("chatbot/", views.chatbot, name="chatbot"),
+    path("books/", views.books, name="books"),
     path("login/", views.login_view, name="login"),
     path("register/", views.register, name="register"),
 ]

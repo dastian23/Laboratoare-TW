@@ -21,6 +21,10 @@ def chatbot(request):
     return render(request, "chatbot.html")
 
 
+def books(request):
+    return render(request, "books.html")
+
+
 def login_view(request):
     return render(request, "login.html")
 
