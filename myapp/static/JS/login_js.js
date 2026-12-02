@@ -29,5 +29,5 @@ loginForm.addEventListener("submit", function(event) {
     }
     
     alert("Login reușit!");
-    window.location.href = "home.html";
+    window.location.href = "/home/";
 });

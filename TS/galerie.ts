@@ -1,7 +1,7 @@
 const images: string[] = [
-    "../MEDIA/FMI_logo.png", 
-    "../MEDIA/login_uvt_info.jpeg",
-    "../MEDIA/absolventi_pfc-1-1.png" // You can replace this with another image
+    "/static/MEDIA/FMI_logo.png", 
+    "/static/MEDIA/login_uvt_info.jpeg",
+    "/static/MEDIA/absolventi_pfc-1-1.png" // You can replace this with another image
 ];
 
 const mainImage = document.getElementById("carousel-image") as HTMLImageElement;

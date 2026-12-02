@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
@@ -6,16 +7,16 @@
   <title>Se încarcă - DevHub</title>
   
   <!-- Redirect to login.html -->
-  <meta http-equiv="refresh" content="2;url=login.html">
+  <meta http-equiv="refresh" content="2;url={% url 'login' %}">
   
   <!-- Links to CSS files -->
-  <link rel="stylesheet" href="../CSS/style.css">
-  <link rel="stylesheet" href="../CSS/loading_style.css">
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/loading_style.css' %}">
 </head>
 <body>
   
   <div class="loading-container">
-    <img src="../MEDIA/FMI_logo.png" alt="Logo FMI" class="logo">
+    <img src="{% static 'MEDIA/FMI_logo.png' %}" alt="Logo FMI" class="logo">
     
     <div class="loader"></div>
   </div>

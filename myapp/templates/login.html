@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
@@ -6,8 +7,8 @@
   <title>Login Page</title>
   
   <!-- Links to CSS files -->
-  <link rel="stylesheet" href="../CSS/style.css">
-  <link rel="stylesheet" href="../CSS/login_style.css">
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/login_style.css' %}">
 </head>
 <body>
   
@@ -15,7 +16,7 @@
     
     <!-- Image Section -->
     <div class="login-image">
-      <img src="../MEDIA/login_uvt_info.jpeg" alt="Imagine login">
+      <img src="{% static 'MEDIA/login_uvt_info.jpeg' %}" alt="Imagine login">
     </div>
     
     <div class="separator"></div>
@@ -32,12 +33,12 @@
       </form>
       
       <p class="register-text">
-        Nu ai cont? <a href="register.html">Înregistrează-te</a>
+        Nu ai cont? <a href="{% url 'register' %}">Înregistrează-te</a>
       </p>
     </div>
 
   </div>
 
-  <script src="../JS/login_js.js"></script>
+  <script src="{% static 'JS/login_js.js' %}"></script>
 </body>
 </html>

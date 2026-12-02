@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../CSS/register_style.css">
+  <link rel="stylesheet" href="{% static 'CSS/register_style.css' %}">
   <title>Înregistrare</title>
 </head>
 
@@ -136,7 +137,7 @@
       </div>
 
       <p class="login-link">
-        Ai deja cont? <a href="login.html">Mergi la login</a>
+        Ai deja cont? <a href="{% url 'login' %}">Mergi la login</a>
       </p>
 
     </form>
